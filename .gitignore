@@ -1,0 +1,23 @@
+# 本机私有记忆与同步元数据，禁止进入公开 skill 分发仓库
+memory/atoms/*.md
+!memory/atoms/_template.md
+memory/scenes/*.md
+!memory/scenes/README.md
+memory/projects/*.md
+!memory/projects/README.md
+memory/inbox/*
+!memory/inbox/README.md
+memory/chat-log/*
+!memory/chat-log/README.md
+memory/loadouts/*.md
+!memory/loadouts/README.md
+
+# 本机隐私黑名单与凭据
+scripts/blacklist.local
+.env
+*.key
+*.pem
+
+# 运行时产物
+*.tmp
+.sync/
