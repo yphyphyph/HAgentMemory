@@ -62,7 +62,7 @@ pwsh scripts/sync.ps1 -Action init
 pwsh scripts/sync.ps1 -Action connect -Repo "<同一个私有 Git 仓库地址>"
 ```
 
-同步原理：每台电脑持有唯一 `origin` UUID，只向 `log/<origin>/<seq>.json` 追加不可变变更事件；同步时先 `git pull --rebase`、按 `(origin, seq)` 回放 `snapshot/` 与 `log/`、写回本地 Markdown 真库、再 `git push`。接收端零模型调用、不重算向量；日志累计 400 条后折叠为快照，仓库体积随活记忆而非写入次数增长。
+同步原理：每台电脑持有唯一 `origin` UUID，只向 `log/<origin>/<seq>.json` 追加不可变变更事件；同步时先 `git pull --rebase`、按事件时间升序（同刻按 `(origin, seq)`）回放 `snapshot/` 与 `log/`、写回本地 Markdown 真库、再 `git push`。接收端零模型调用、不重算向量；日志累计 400 条后折叠为快照，仓库体积随活记忆而非写入次数增长。
 
 ## 命令速查
 

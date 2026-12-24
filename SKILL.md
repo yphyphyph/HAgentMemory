@@ -118,7 +118,7 @@ updated: YYYY-MM-DD
 
 1. 每台设备持有唯一 `origin` UUID（存于 `~/.hagentmemory/origin`），只向同步仓库的 `log/<origin>/` 追加变更事件；同步执行 `git pull --rebase` 后 `git push`。
 2. `manifest.json` 记录协议版本与 schema 版本；版本不兼容时停止同步并提示，禁止写入本地库。
-3. 接收端按 `(origin, seq)` 严格顺序回放 `snapshot/` 与 `log/`，回放过程不调用任何模型。
+3. 接收端按事件时间升序、同刻按 `(origin, seq)` 回放 `snapshot/` 与 `log/`，回放过程不调用任何模型。
 4. 会话开始前同步一次，会话结束后同步一次；离线期间照常读写本地库，恢复连接后补同步。
 5. 禁止在同步仓库中直接手改 Markdown 或 JSON 来修改记忆；修改在本机真库执行后由同步器生成新事件。
 
